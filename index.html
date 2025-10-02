@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpiceCorner - Authentic Flavors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        /* ---------------------------------------------------- */
+        /* CSS                           */
+        /* ---------------------------------------------------- */
+        :root {
+            --primary-color: #E91E63;
+            --primary-light: #FFCDD2;
+            --accent-color: #4CAF50;
+            --text-color: #212121;
+            --secondary-text-color: #757575;
+            --background-color: #f5f5f5;
+            --card-background: #ffffff;
+            
+            --shadow-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --shadow-2: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ------------------- HEADER & NAVIGATION ------------------- */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: var(--card-background);
+            box-shadow: var(--shadow-1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-text-color);
+            margin-left: 20px;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .cart-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-color);
+            position: relative;
+            padding: 10px;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+
+        .cart-button:hover {
+            background-color: var(--background-color);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* ------------------- HERO SECTION ------------------- */
+        .hero-section {
+            /* DIRECT IMAGE LINK: Assorted Indian food on a dark background */
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6sJ5k2x-g1-9J8D3F-5V7B7V0l0mQY8eK9A&usqp=CAU') center/cover no-repeat;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-2);
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .order-now-btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-weight: 500;
+            transition: box-shadow 0.3s, background-color 0.3s;
+            box-shadow: var(--shadow-1);
+        }
+
+        .order-now-btn:hover {
+            background-color: #D81B60;
+            box-shadow: var(--shadow-2);
+        }
+
+        /* ------------------- MENU CARDS ------------------- */
+        .menu-section {
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .menu-section h2 {
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+
+        .menu-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .menu-card {
+            background-color: var(--card-background);
+            width: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px); 
+            box-shadow: var(--shadow-2); 
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .menu-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-details {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .card-details h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .card-details p {
+            font-size: 0.9rem;
+            color: var(--secondary-text-color);
+            margin-bottom: 10px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #D81B60;
+        }
+
+        /* ------------------- SMART CART SIDEBAR ------------------- */
+        .smart-cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -350px; 
+            width: 350px;
+            height: 100%;
+            background-color: var(--card-background);
+            box-shadow: -4px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            padding: 20px;
+            transition: right 0.4s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .smart-cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--background-color);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .cart-header h3 {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--secondary-text-color);
+        }
+
+        .cart-items-container {
+            flex-grow: 1;
+            overflow-y: auto; 
+            padding-right: 10px; 
+        }
+
+        #empty-cart-message {
+            color: var(--secondary-text-color);
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--background-color);
+        }
+
+        .item-info {
+            flex-grow: 1;
+        }
+
+        .item-info span {
+            display: block;
+        }
+
+        .item-name {
+            font-weight: 500;
+        }
+
+        .item-price {
+            font-size: 0.9rem;
+            color: var(--secondary-text-color);
+        }
+
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            margin: 0 5px;
+        }
+        
+        .item-quantity button {
+            background: var(--background-color);
+            border: 1px solid var(--secondary-text-color);
+            color: var(--text-color);
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+            font-size: 1rem;
+            line-height: 1;
+            padding: 0;
+        }
+
+        .item-quantity button:hover {
+            background-color: var(--primary-light);
+        }
+
+        .item-quantity span {
+            margin: 0 8px;
+            font-weight: 500;
+        }
+        
+        .item-total-price {
+            min-width: 50px;
+            text-align: right;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #F44336;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        /* Summary */
+        .cart-summary {
+            padding: 15px 0;
+            border-top: 2px solid var(--background-color);
+            margin-top: 15px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            color: var(--secondary-text-color);
+        }
+
+        .summary-line.total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-top: 1px solid var(--background-color);
+            padding-top: 10px;
+        }
+
+        /* Details Form */
+        .customer-details {
+            padding: 15px 0;
+            border-top: 1px solid var(--background-color);
+        }
+
+        .customer-details h4 {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .customer-details input,
+        .customer-details textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .customer-details input:focus,
+        .customer-details textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 1px var(--primary-light);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s, opacity 0.3s;
+            margin-top: 10px;
+        }
+
+        .whatsapp-btn img {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            filter: brightness(0) invert(1);
+        }
+
+        .whatsapp-btn:hover:not(:disabled) {
+            background-color: #43A047;
+        }
+
+        .whatsapp-btn:disabled {
+            background-color: #E0E0E0;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+
+        /* ------------------- INFO SECTIONS ------------------- */
+        .info-section, .about-section {
+            padding: 40px 5%;
+            background-color: white;
+            text-align: center;
+            box-shadow: var(--shadow-1);
+            margin-bottom: 30px;
+        }
+
+        .info-section h2, .about-section h2 {
+            font-weight: 500;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+
+        /* How to Order Steps */
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .step-card {
+            width: 250px;
+            padding: 20px;
+            background-color: var(--background-color);
+            border-radius: 8px;
+            box-shadow: var(--shadow-1);
+            transition: transform 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-3px); 
+            box-shadow: var(--shadow-2);
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .step-card h3 {
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        /* About Us */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--secondary-text-color);
+            margin-bottom: 20px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background-color: #9E9E9E;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .contact-btn:hover {
+            background-color: #757575;
+        }
+
+        /* ------------------- MEDIA QUERIES (Responsiveness) ------------------- */
+        @media (max-width: 768px) {
+            .header {
+                padding: 10px 20px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .smart-cart-sidebar {
+                width: 100%; 
+                right: -100%; 
+                padding: 15px;
+            }
+
+            .smart-cart-sidebar.open {
+                right: 0;
+            }
+
+            .menu-card {
+                width: 100%; 
+                max-width: 400px; 
+            }
+
+            .steps-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .step-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">SpiceCorner</div>
+        <nav class="nav-links">
+            <a href="#menu">Menu</a>
+            <a href="#how-to-order">How to Order</a>
+            <a href="#about-us">About Us</a>
+        </nav>
+        <button class="cart-button" onclick="toggleCart()">
+            <span class="material-icons">shopping_cart</span>
+            <span id="cart-count" class="cart-count">0</span>
+        </button>
+    </header>
+
+    <div id="smart-cart" class="smart-cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-btn" onclick="toggleCart()"><span class="material-icons">close</span></button>
+        </div>
+        <div id="cart-items-container" class="cart-items-container">
+            <p id="empty-cart-message">Your cart is empty.</p>
+        </div>
+        <div class="cart-summary">
+            <div class="summary-line">
+                <span>Subtotal:</span>
+                <span id="subtotal-price">$0.00</span>
+            </div>
+            <div class="summary-line">
+                <span>Delivery Fee:</span>
+                <span id="delivery-fee">$3.00</span> 
+            </div>
+            <div class="summary-line total">
+                <span>Total:</span>
+                <span id="total-price">$3.00</span>
+            </div>
+        </div>
+        
+        <div class="customer-details">
+            <h4>Delivery Details</h4>
+            <input type="text" id="cust-name" placeholder="Your Name" required>
+            <input type="tel" id="cust-phone" placeholder="Phone Number" required>
+            <textarea id="cust-address" placeholder="Full Delivery Address" rows="2" required></textarea>
+        </div>
+
+        <button id="whatsapp-order-btn" class="whatsapp-btn" disabled>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon">
+            Place Order on WhatsApp
+        </button>
+    </div>
+
+    <main class="content-area">
+        
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Authentic Flavors, Delivered Fast.</h1>
+                <p>Experience the best of Indian cuisine right at your doorstep.</p>
+                <a href="#menu" class="order-now-btn">View Menu & Order</a>
+            </div>
+        </section>
+
+        <section id="menu" class="menu-section">
+            <h2>Our Signature Dishes</h2>
+            <div id="menu-container" class="menu-container">
+                </div>
+        </section>
+        
+        <section id="how-to-order" class="info-section">
+            <h2>How to Order</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <span class="material-icons step-icon">restaurant_menu</span>
+                    <h3>1. Select Dishes</h3>
+                    <p>Browse the menu and click 'Add to Cart' for your favorites.</p>
+                </div>
+                <div class="step-card">
+                    <span class="material-icons step-icon">shopping_cart_checkout</span>
+                    <h3>2. Fill Details</h3>
+                    <p>Open the cart, enter your Name, Phone and Delivery Address.</p>
+                </div>
+                <div class="step-card">
+                    <span class="material-icons step-icon">whatsapp</span>
+                    <h3>3. Confirm Order</h3>
+                    <p>Click the WhatsApp button to send your order details directly to us.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-us" class="about-section">
+            <div class="about-content">
+                <h2>About SpiceCorner</h2>
+                <p>Founded on a passion for authentic Indian spices, SpiceCorner brings time-honored family recipes straight to your table. We use only the freshest ingredients to ensure every bite is a memorable experience. Our commitment is simple: **Quality, Flavor, and Service**.</p>
+                <a href="mailto:info@spicecorner.com" class="contact-btn">Contact Us</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* ---------------------------------------------------- */
+        /* JAVASCRIPT                       */
+        /* ---------------------------------------------------- */
+        const menuItems = [
+            // DIRECT GOOGLE IMAGE LINKS
+            { id: 1, name: "Hyderabadi Biryani", price: 15.00, desc: "Aromatic rice with tender spiced chicken/veg.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR61yO83_Pz-hH5j0N3f5Q6v9g4x3W_2-F4A&usqp=CAU" }, // Biryani
+            { id: 2, name: "Butter Chicken Masala", price: 18.50, desc: "Creamy tomato-based curry with succulent chicken.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1-yS9yM8f_tH5j1N3F5Q6v9g4x3W_2-F4A&usqp=CAU" }, // Butter Chicken
+            { id: 3, name: "Paneer Tikka Roll", price: 12.00, desc: "Grilled paneer wrapped in a fresh naan bread.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7T9k3fR4x5q7h2N1X7-4V6P7c2T3Q2L8B1Q&usqp=CAU" }, // Paneer Roll
+            { id: 4, name: "Masala Dosa", price: 9.50, desc: "Crispy crepe with spiced potato filling and sambar.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3f8w1X8o7r-P7j5K0O2W7Z6Z1Z6e2G8C7A&usqp=CAU" }, // Masala Dosa
+            { id: 5, name: "Garlic Naan (3 Pcs)", price: 4.00, desc: "Soft, leavened bread brushed with fresh garlic butter.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7L0V8N0G4O1Z4j2K9V8d5M7L5Y3Q7W7R2E&usqp=CAU" }, // Garlic Naan
+            { id: 6, name: "Gulab Jamun (2 Pcs)", price: 6.00, desc: "Milk-solid-based sweet dumplings, soaked in syrup.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5Y3J0z1B8x-5U6W9F5V7B7V0l0mQY8eK9A&usqp=CAU" } // Gulab Jamun
+        ];
+
+        let cart = [];
+        const DELIVERY_FEE = 3.00;
+
+        // --- DOM Elements ---
+        const menuContainer = document.getElementById('menu-container');
+        const cartCount = document.getElementById('cart-count');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const subtotalPriceElement = document.getElementById('subtotal-price');
+        const deliveryFeeElement = document.getElementById('delivery-fee');
+        const totalPriceElement = document.getElementById('total-price');
+        const whatsappOrderBtn = document.getElementById('whatsapp-order-btn');
+        const smartCart = document.getElementById('smart-cart');
+        const custNameInput = document.getElementById('cust-name');
+        const custPhoneInput = document.getElementById('cust-phone');
+        const custAddressInput = document.getElementById('cust-address');
+
+
+        // --- Initial Load: Generate Menu Cards ---
+        function renderMenu() {
+            menuItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'menu-card';
+                card.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="card-details">
+                        <h3>${item.name}</h3>
+                        <p>${item.desc}</p>
+                        <div class="card-footer">
+                            <span class="price">$${item.price.toFixed(2)}</span>
+                            <button class="add-to-cart-btn" data-id="${item.id}">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                menuContainer.appendChild(card);
+            });
+
+            // Add event listeners to all 'Add to Cart' buttons
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const itemId = parseInt(e.target.dataset.id);
+                    addItemToCart(itemId);
+                });
+            });
+        }
+
+        // --- Cart Functionality ---
+
+        function toggleCart() {
+            smartCart.classList.toggle('open');
+        }
+        
+        window.toggleCart = toggleCart; 
+
+        function addItemToCart(itemId) {
+            const existingItem = cart.find(item => item.id === itemId);
+            const menuItem = menuItems.find(item => item.id === itemId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...menuItem, quantity: 1 });
+            }
+            updateCartDisplay();
+        }
+
+        function updateQuantity(itemId, change) {
+            const item = cart.find(i => i.id === itemId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== itemId); 
+                }
+            }
+            updateCartDisplay();
+        }
+        window.updateQuantity = updateQuantity; 
+
+        function updateCartDisplay() {
+            cartItemsContainer.innerHTML = '';
+            let subtotal = 0;
+            let totalItems = 0;
+
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+            } else {
+                emptyCartMessage.style.display = 'none';
+            }
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                totalItems += item.quantity;
+
+                const cartItemDiv = document.createElement('div');
+                cartItemDiv.className = 'cart-item';
+                cartItemDiv.innerHTML = `
+                    <div class="item-info">
+                        <span class="item-name">${item.name}</span>
+                        <span class="item-price">$${item.price.toFixed(2)} each</span>
+                    </div>
+                    <div class="item-quantity">
+                        <button onclick="updateQuantity(${item.id}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)">+</button>
+                    </div>
+                    <div class="item-total-price">
+                        <span class="price">$${itemTotal.toFixed(2)}</span>
+                    </div>
+                    <button class="remove-btn" onclick="updateQuantity(${item.id}, -${item.quantity})"><span class="material-icons">delete</span></button>
+                `;
+                cartItemsContainer.appendChild(cartItemDiv);
+            });
+
+            // Update Totals
+            const fee = cart.length > 0 ? DELIVERY_FEE : 0;
+            const total = subtotal + fee;
+            
+            cartCount.textContent = totalItems;
+            subtotalPriceElement.textContent = `$${subtotal.toFixed(2)}`;
+            deliveryFeeElement.textContent = `$${fee.toFixed(2)}`;
+            totalPriceElement.textContent = `$${total.toFixed(2)}`;
+
+            checkFormValidity();
+        }
+        
+        // --- WhatsApp Order Logic ---
+
+        function checkFormValidity() {
+            const cartNotEmpty = cart.length > 0;
+            const formFilled = custNameInput.value.trim() !== '' && 
+                               custPhoneInput.value.trim().length >= 10 && 
+                               custAddressInput.value.trim() !== '';
+
+            whatsappOrderBtn.disabled = !(cartNotEmpty && formFilled);
+        }
+
+        function generateWhatsAppMessage() {
+            const name = custNameInput.value.trim();
+            const phone = custPhoneInput.value.trim();
+            const address = custAddressInput.value.trim();
+            const total = parseFloat(totalPriceElement.textContent.replace('$', '')).toFixed(2);
+            
+            let message = `*--- 🌶️ SpiceCorner Order ---*%0A`;
+            message += `*Customer:* ${name}%0A`;
+            message += `*Phone:* ${phone}%0A`;
+            message += `*Address:* ${address}%0A%0A`;
+            message += `*Order Items:*%0A`;
+
+            cart.forEach(item => {
+                const itemTotal = (item.price * item.quantity).toFixed(2);
+                message += `• ${item.quantity} x ${item.name} ($${itemTotal})%0A`;
+            });
+            
+            message += `%0A*Subtotal:* $${(total - DELIVERY_FEE).toFixed(2)}%0A`;
+            message += `*Delivery Fee:* $${DELIVERY_FEE.toFixed(2)}%0A`;
+            message += `*TOTAL AMOUNT:* $${total}%0A%0A`;
+            message += `Please confirm availability and estimated delivery time. Thank you!`;
+
+            // REPLACE THIS NUMBER with your actual WhatsApp Business number (e.g., '919876543210')
+            const whatsappNumber = '919876543210'; 
+
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // --- Event Listeners ---
+        whatsappOrderBtn.addEventListener('click', generateWhatsAppMessage);
+        
+        // Check form validity whenever input changes
+        [custNameInput, custPhoneInput, custAddressInput].forEach(input => {
+            input.addEventListener('input', checkFormValidity);
+        });
+
+        // --- Initialize ---
+        renderMenu();
+        updateCartDisplay(); 
+    </script>
+</body>
+</html>
